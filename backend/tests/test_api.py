@@ -39,6 +39,14 @@ def test_health_and_cities(client):
     assert cities_res.status_code == 200
     assert any(c["name"] == "Jaipur" for c in cities_res.json()["cities"])
 
+    root_res = client.get("/")
+    assert root_res.status_code == 200
+    assert "TripWise AI" in root_res.text
+
+    spa_res = client.get("/share/sample123")
+    assert spa_res.status_code == 200
+    assert "TripWise AI" in spa_res.text
+
 
 def test_auth_trip_plan_budget_and_assistant(client):
     # 1. Register user
