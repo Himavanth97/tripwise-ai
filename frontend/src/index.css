@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  min-block-size: 100dvh;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Modern form control ergonomics & post-interaction validation */
+input,
+select,
+textarea {
+  font-size: max(1rem, 1em);
+}
+
+input:user-invalid,
+select:user-invalid {
+  border-color: #dc2626;
+}
+
+:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+/* Native <dialog> scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.scrollable-panel {
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+/* Ensure Leaflet map stays cleanly beneath native modals/drawers */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
+
+.custom-pin-icon {
+  background: transparent;
+  border: none;
+}
