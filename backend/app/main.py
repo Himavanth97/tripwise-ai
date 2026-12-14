@@ -36,6 +36,17 @@ app.include_router(trips_router.router)
 app.include_router(assistant_router.router)
 
 
+@app.get("/")
+def root_info():
+    return {
+        "service": settings.APP_NAME,
+        "version": settings.APP_VERSION,
+        "status": "running",
+        "health": "/health",
+        "docs": "/docs",
+    }
+
+
 @app.get("/health")
 def health_check():
     db_type = "mysql" if "mysql" in settings.effective_database_url else "sqlite"
